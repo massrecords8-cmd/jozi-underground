@@ -11,7 +11,14 @@ This is an Expo / React Native starter for the JOZI UNDERGROUND concept.
 - SoundCloud link examples
 
 ## Important limitations
-The artist profiles are sample content. Submissions are not sent to a server, and there is no admin login, cloud database, event publishing backend, or production APK. Those require connecting and configuring an online backend and building/signing the Android app.
+The artist and DJ profiles are sample content. Artist submissions are local demo only. Cloud mix uploads use Supabase but need a configured project before they can be used.
+
+## Enable DJ mix uploads
+1. Create a Supabase project and run `supabase/migrations/20261228120000_create_mix_uploads.sql` in its SQL editor.
+2. Set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` in a local `.env` file using `.env.example` as a template.
+3. Add the same values as GitHub Actions repository secrets so APK builds include the Supabase connection.
+
+DJ accounts use Supabase email/password auth. Uploaded mixes are public to stream, while each signed-in DJ can upload only to their own folder. The migration sets a 250 MB bucket limit; the project's Storage upload limit must also permit that size. Never put a Supabase `service_role` key in the app. Press Play once to start; the playlist auto-advances because Android and browsers block sound autoplay before a user gesture.
 
 ## Run
 Install Node.js, then run:

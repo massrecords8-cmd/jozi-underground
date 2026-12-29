@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { SafeAreaView, View, Text, TextInput, ScrollView, Pressable, StyleSheet, Linking, StatusBar } from 'react-native';
+import MixesScreen from './MixesScreen';
 
 const COLORS = { bg: '#090910', panel: '#151522', panel2: '#1D1B2B', text: '#F5F2FA', muted: '#A8A2B5', green: '#B8FF35', pink: '#FF4FC8', purple: '#9B72FF', line: '#302B40' };
 const artists = [
@@ -37,7 +38,7 @@ export default function App() {
   const submit = () => { if (!name.trim() || !area.trim() || !style.trim()) { setMessage('Please complete your artist name, area and genre.'); return; } setMessage('Thanks! Your demo submission is ready. Online submission and admin approval will be connected in the next setup stage.'); setName(''); setArea(''); setStyle(''); };
   return <SafeAreaView style={s.safe}><StatusBar barStyle="light-content" backgroundColor={COLORS.bg}/>
     <View style={s.header}><View><Text style={s.kicker}>JOHANNESBURG • SOUTH AFRICA</Text><Text style={s.logo}>JOZI <Text style={{color:COLORS.green}}>UNDERGROUND</Text></Text><Text style={s.subtitle}>The city beneath the surface.</Text></View><View style={s.headerMark}><Text style={{fontSize:22}}>♫</Text></View></View>
-    <View style={s.nav}>{['Artists','Events','Join'].map(t => <Pressable key={t} onPress={()=>setTab(t)} style={[s.navItem,tab===t&&s.navActive]}><Text style={[s.navText,tab===t&&s.navTextActive]}>{t.toUpperCase()}</Text></Pressable>)}</View>
+    <View style={s.nav}>{['Artists','Mixes','Events','Join'].map(t => <Pressable key={t} onPress={()=>setTab(t)} style={[s.navItem,tab===t&&s.navActive]}><Text style={[s.navText,tab===t&&s.navTextActive]}>{t.toUpperCase()}</Text></Pressable>)}</View>
     {tab==='Artists' && <ScrollView contentContainerStyle={s.content}>
       <View style={s.hero}><Text style={s.heroEyebrow}>INDEPENDENT SOUND. LOCAL CULTURE.</Text><Text style={s.heroTitle}>Find your{ '\n'}<Text style={{color:COLORS.green}}>frequency.</Text></Text><Text style={s.heroBody}>Discover Johannesburg's underground DJs and producers.</Text></View>
       <TextInput value={query} onChangeText={setQuery} placeholder="Search artists, areas or sounds..." placeholderTextColor={COLORS.muted} style={s.search}/>
@@ -47,6 +48,7 @@ export default function App() {
       {filtered.map(a=><ArtistCard key={a.name} artist={a}/>)}
       <Text style={s.footer}>A PLATFORM FOR THE SOUND OF JOZI.</Text>
     </ScrollView>}
+    {tab==='Mixes' && <MixesScreen/>}
     {tab==='Events' && <ScrollView contentContainerStyle={s.content}><View style={s.hero}><Text style={s.heroEyebrow}>WHERE THE CITY COMES ALIVE</Text><Text style={s.heroTitle}>Upcoming{ '\n'}<Text style={{color:COLORS.pink}}>sessions.</Text></Text><Text style={s.heroBody}>A home for local parties, listening sessions and underground gatherings.</Text></View><View style={s.card}><Text style={s.sectionTitle}>EVENTS ARE COMING</Text><Text style={s.bio}>The event calendar is ready for local promoters and organisers. Listings will appear here once event submissions and publishing are connected.</Text></View></ScrollView>}
     {tab==='Join' && <ScrollView contentContainerStyle={s.content}><View style={s.hero}><Text style={s.heroEyebrow}>YOUR SOUND BELONGS HERE</Text><Text style={s.heroTitle}>Join the{ '\n'}<Text style={{color:COLORS.purple}}>movement.</Text></Text><Text style={s.heroBody}>Submit your details to be considered for the Jozi Underground directory.</Text></View><View style={s.card}><Text style={s.sectionTitle}>ARTIST SUBMISSION</Text><TextInput value={name} onChangeText={setName} placeholder="Artist / DJ name" placeholderTextColor={COLORS.muted} style={s.field}/><TextInput value={area} onChangeText={setArea} placeholder="Your area in Johannesburg" placeholderTextColor={COLORS.muted} style={s.field}/><TextInput value={style} onChangeText={setStyle} placeholder="Genres (e.g. Amapiano, House)" placeholderTextColor={COLORS.muted} style={s.field}/><Pressable onPress={submit} style={s.submit}><Text style={s.submitText}>SUBMIT ARTIST DETAILS</Text></Pressable>{!!message&&<Text style={s.message}>{message}</Text>}</View></ScrollView>}
   </SafeAreaView>;
