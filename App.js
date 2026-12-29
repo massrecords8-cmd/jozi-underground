@@ -22,7 +22,7 @@ function ArtistCard({ artist }) {
     <View style={s.artistTop}><View style={s.avatar}><Text style={s.avatarText}>{artist.name.slice(0,1)}</Text></View><View style={{flex:1}}><Text style={s.artistName}>{artist.name}</Text><Text style={s.muted}>Johannesburg scene</Text></View><View style={s.rankBadge}><Text style={s.rankText}>{String(artist.rank).padStart(2, '0')}</Text></View></View>
     <Text style={s.bio}>{artist.bio}</Text>
     <View style={s.tags}>{artist.genres.map(g => <Text key={g} style={s.tag}>{g}</Text>)}</View>
-    <Pressable onPress={() => Linking.openURL(artist.soundcloud || `https://soundcloud.com/search?q=${encodeURIComponent(artist.name)}`)} style={s.linkBtn}><Text style={s.linkText}>{artist.soundcloud ? 'SOUNDCLOUD PROFILE' : 'FIND MIXES'} ↗</Text></Pressable>
+    <Pressable onPress={() => Linking.openURL(artist.soundcloud || `https://soundcloud.com/search?q=${encodeURIComponent(artist.name)}`)} style={s.linkBtn}><Text style={s.linkText}>{artist.soundcloud ? 'MUSIC & MIXES' : 'FIND MIXES'} ↗</Text></Pressable>
   </View>;
 }
 
@@ -34,7 +34,7 @@ export default function App() {
   const [area, setArea] = useState('');
   const [style, setStyle] = useState('');
   const [message, setMessage] = useState('');
-  const filtered = useMemo(() => artists.filter(a => (genre === 'All' || a.genres.includes(genre)) && (a.name+a.area+a.genres.join(' ')).toLowerCase().includes(query.toLowerCase())), [genre, query]);
+  const filtered = useMemo(() => artists.filter(a => (genre === 'All' || a.genres.includes(genre)) && `${a.name} ${a.genres.join(' ')}`.toLowerCase().includes(query.toLowerCase())), [genre, query]);
   const submit = () => { if (!name.trim() || !area.trim() || !style.trim()) { setMessage('Please complete your artist name, area and genre.'); return; } setMessage('Thanks! Your demo submission is ready. Online submission and admin approval will be connected in the next setup stage.'); setName(''); setArea(''); setStyle(''); };
   return <SafeAreaView style={s.safe}><StatusBar barStyle="light-content" backgroundColor={COLORS.bg}/>
     <View style={s.header}><View><Text style={s.kicker}>JOHANNESBURG • SOUTH AFRICA</Text><Text style={s.logo}>JOZI <Text style={{color:COLORS.green}}>UNDERGROUND</Text></Text><Text style={s.subtitle}>The city beneath the surface.</Text></View><View style={s.headerMark}><Text style={{fontSize:22}}>♫</Text></View></View>
