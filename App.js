@@ -10,7 +10,7 @@ const artists = [
   { rank: 4, name: 'Lelowhatsgood', genres: ['Electronic', 'Techno'], bio: 'Johannesburg DJ and producer connected to the city’s alternative club scene.' },
   { rank: 5, name: 'Vinny da Vinci', genres: ['House', 'Deep House'], bio: 'Veteran South African house DJ and one of the scene’s pioneering selectors.' },
   { rank: 6, name: 'China Charmeleon', genres: ['Deep House', 'Afro House'], bio: 'South African DJ and producer in the deep and soulful house scene.' },
-  { rank: 7, name: 'Dirty King', genres: [], bio: 'Featured Johannesburg DJ. Genre and mix details to be confirmed.' },
+  { rank: 7, name: 'Dirty King', genres: [], bio: 'Johannesburg DJ. Genre details to be confirmed.', soundcloud: 'https://soundcloud.com/dirty-king' },
   { rank: 8, name: 'Gaba Cannal', genres: ['Amapiano', 'Soulful House'], bio: 'Soweto-born DJ and producer blending amapiano with soulful house.' },
   { rank: 9, name: 'DJ Stokie', genres: ['Amapiano', 'House'], bio: 'Soweto DJ and producer associated with the amapiano and soulful-house scene.' },
   { rank: 10, name: 'Mdu aka TRP', genres: ['Amapiano', 'House'], bio: 'South African DJ and producer known for foundational amapiano sounds.' },
@@ -22,7 +22,7 @@ function ArtistCard({ artist }) {
     <View style={s.artistTop}><View style={s.avatar}><Text style={s.avatarText}>{artist.name.slice(0,1)}</Text></View><View style={{flex:1}}><Text style={s.artistName}>{artist.name}</Text><Text style={s.muted}>Johannesburg scene</Text></View><View style={s.rankBadge}><Text style={s.rankText}>{String(artist.rank).padStart(2, '0')}</Text></View></View>
     <Text style={s.bio}>{artist.bio}</Text>
     <View style={s.tags}>{artist.genres.map(g => <Text key={g} style={s.tag}>{g}</Text>)}</View>
-    <Pressable onPress={() => Linking.openURL(`https://soundcloud.com/search?q=${encodeURIComponent(artist.name)}`)} style={s.linkBtn}><Text style={s.linkText}>FIND MIXES ↗</Text></Pressable>
+    <Pressable onPress={() => Linking.openURL(artist.soundcloud || `https://soundcloud.com/search?q=${encodeURIComponent(artist.name)}`)} style={s.linkBtn}><Text style={s.linkText}>{artist.soundcloud ? 'SOUNDCLOUD PROFILE' : 'FIND MIXES'} ↗</Text></Pressable>
   </View>;
 }
 
