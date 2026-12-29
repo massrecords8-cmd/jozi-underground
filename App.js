@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { SafeAreaView, View, Text, TextInput, ScrollView, Pressable, StyleSheet, Linking, StatusBar } from 'react-native';
 import MixesScreen from './MixesScreen';
+import EventsScreen from './EventsScreen';
 
 const COLORS = { bg: '#090910', panel: '#151522', panel2: '#1D1B2B', text: '#F5F2FA', muted: '#A8A2B5', green: '#B8FF35', pink: '#FF4FC8', purple: '#9B72FF', line: '#302B40' };
 const artists = [
@@ -49,7 +50,7 @@ export default function App() {
       <Text style={s.footer}>A PLATFORM FOR THE SOUND OF JOZI.</Text>
     </ScrollView>}
     {tab==='Mixes' && <MixesScreen/>}
-    {tab==='Events' && <ScrollView contentContainerStyle={s.content}><View style={s.hero}><Text style={s.heroEyebrow}>WHERE THE CITY COMES ALIVE</Text><Text style={s.heroTitle}>Upcoming{ '\n'}<Text style={{color:COLORS.pink}}>sessions.</Text></Text><Text style={s.heroBody}>A home for local parties, listening sessions and underground gatherings.</Text></View><View style={s.card}><Text style={s.sectionTitle}>EVENTS ARE COMING</Text><Text style={s.bio}>The event calendar is ready for local promoters and organisers. Listings will appear here once event submissions and publishing are connected.</Text></View></ScrollView>}
+    {tab==='Events' && <EventsScreen/>}
     {tab==='Join' && <ScrollView contentContainerStyle={s.content}><View style={s.hero}><Text style={s.heroEyebrow}>YOUR SOUND BELONGS HERE</Text><Text style={s.heroTitle}>Join the{ '\n'}<Text style={{color:COLORS.purple}}>movement.</Text></Text><Text style={s.heroBody}>Submit your details to be considered for the Jozi Underground directory.</Text></View><View style={s.card}><Text style={s.sectionTitle}>ARTIST SUBMISSION</Text><TextInput value={name} onChangeText={setName} placeholder="Artist / DJ name" placeholderTextColor={COLORS.muted} style={s.field}/><TextInput value={area} onChangeText={setArea} placeholder="Your area in Johannesburg" placeholderTextColor={COLORS.muted} style={s.field}/><TextInput value={style} onChangeText={setStyle} placeholder="Genres (e.g. Amapiano, House)" placeholderTextColor={COLORS.muted} style={s.field}/><Pressable onPress={submit} style={s.submit}><Text style={s.submitText}>SUBMIT ARTIST DETAILS</Text></Pressable>{!!message&&<Text style={s.message}>{message}</Text>}</View></ScrollView>}
   </SafeAreaView>;
 }
