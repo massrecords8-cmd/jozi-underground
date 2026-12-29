@@ -4,14 +4,14 @@ This is an Expo / React Native starter for the JOZI UNDERGROUND concept.
 
 ## Included in this prototype
 - Dark neon visual identity
-- Top 10 DJ directory with clearly labeled demo profiles (display order is not a real-world ranking)
+- Curated directory of real South African DJs associated with Johannesburg's house and club scenes (not an official ranking)
 - Search and genre filters
 - Artist submission form (local demo only)
 - Events placeholder
-- SoundCloud link examples
+- SoundCloud mix search links for listed DJs
 
 ## Important limitations
-The artist and DJ profiles are sample content. Artist submissions are local demo only. Cloud mix uploads use Supabase but need a configured project before they can be used.
+The DJ names are real performers; the directory order is editorial, not a measured popularity ranking. Artist submissions are local demo only. Cloud mix uploads use Supabase but need a configured project before they can be used.
 
 ## Enable DJ mix uploads
 1. Create a Supabase project and run `supabase/migrations/20261228120000_create_mix_uploads.sql` in its SQL editor.

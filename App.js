@@ -4,25 +4,25 @@ import MixesScreen from './MixesScreen';
 
 const COLORS = { bg: '#090910', panel: '#151522', panel2: '#1D1B2B', text: '#F5F2FA', muted: '#A8A2B5', green: '#B8FF35', pink: '#FF4FC8', purple: '#9B72FF', line: '#302B40' };
 const artists = [
-  { rank: 1, name: 'DJ Kinetic', area: 'Soweto', genres: ['House', 'Amapiano'], bio: 'Deep grooves, soulful selections and late-night energy.', soundcloud: 'https://soundcloud.com/' },
-  { rank: 2, name: 'Nala Frequencies', area: 'Braamfontein', genres: ['Afro House', 'Deep House'], bio: 'Building bridges through rhythm and underground sounds.', soundcloud: 'https://soundcloud.com/' },
-  { rank: 3, name: 'Thee Selector', area: 'Newtown', genres: ['Techno', 'House'], bio: 'Raw warehouse sounds and adventurous sets.', soundcloud: 'https://soundcloud.com/' },
-  { rank: 4, name: 'Mpho on Decks', area: 'Alexandra', genres: ['Amapiano', 'Gqom'], bio: 'Bass-heavy sounds from the heart of Jozi.', soundcloud: 'https://soundcloud.com/' },
-  { rank: 5, name: 'Violet Static', area: 'Melville', genres: ['Techno', 'Deep House'], bio: 'Hypnotic rhythms and patient, late-night builds.', soundcloud: 'https://soundcloud.com/' },
-  { rank: 6, name: 'Zulu Frequency', area: 'Soweto', genres: ['Amapiano', 'Gqom'], bio: 'Percussive dance-floor sounds with a local pulse.', soundcloud: 'https://soundcloud.com/' },
-  { rank: 7, name: 'Afterhours Architect', area: 'Maboneng', genres: ['Deep House', 'Techno'], bio: 'Layered selections made for the hours after midnight.', soundcloud: 'https://soundcloud.com/' },
-  { rank: 8, name: 'Nyx on Wax', area: 'Newtown', genres: ['Afro House', 'House'], bio: 'Warm, rolling grooves and bold soulful cuts.', soundcloud: 'https://soundcloud.com/' },
-  { rank: 9, name: 'Basement Poet', area: 'Braamfontein', genres: ['House', 'Amapiano'], bio: 'Story-led sets moving between deep house and piano.', soundcloud: 'https://soundcloud.com/' },
-  { rank: 10, name: 'Echoes of Jozi', area: 'Yeoville', genres: ['Afro House', 'Gqom'], bio: 'An energetic blend of African rhythms and club sounds.', soundcloud: 'https://soundcloud.com/' },
+  { rank: 1, name: 'Kid Fonque', genres: ['Deep House', 'Soulful House'], bio: 'Johannesburg DJ, broadcaster, and founder of Stay True Sounds.' },
+  { rank: 2, name: 'DJ Kenzhero', genres: ['Hip-hop', 'House'], bio: 'Johannesburg selector known for eclectic, genre-crossing sets.' },
+  { rank: 3, name: 'FKA Mash', genres: ['Afro House', 'Electronic'], bio: 'South African DJ and producer exploring African-rooted electronic music.' },
+  { rank: 4, name: 'Lelowhatsgood', genres: ['Electronic', 'Techno'], bio: 'Johannesburg DJ and producer connected to the city’s alternative club scene.' },
+  { rank: 5, name: 'Vinny da Vinci', genres: ['House', 'Deep House'], bio: 'Veteran South African house DJ and one of the scene’s pioneering selectors.' },
+  { rank: 6, name: 'China Charmeleon', genres: ['Deep House', 'Afro House'], bio: 'South African DJ and producer in the deep and soulful house scene.' },
+  { rank: 7, name: 'Dirty King', genres: [], bio: 'Featured Johannesburg DJ. Genre and mix details to be confirmed.' },
+  { rank: 8, name: 'Gaba Cannal', genres: ['Amapiano', 'Soulful House'], bio: 'Soweto-born DJ and producer blending amapiano with soulful house.' },
+  { rank: 9, name: 'DJ Stokie', genres: ['Amapiano', 'House'], bio: 'Soweto DJ and producer associated with the amapiano and soulful-house scene.' },
+  { rank: 10, name: 'Mdu aka TRP', genres: ['Amapiano', 'House'], bio: 'South African DJ and producer known for foundational amapiano sounds.' },
 ];
-const genres = ['All', 'Amapiano', 'House', 'Deep House', 'Afro House', 'Techno', 'Gqom'];
+const genres = ['All', 'Amapiano', 'House', 'Deep House', 'Soulful House', 'Afro House', 'Electronic', 'Techno', 'Hip-hop'];
 
 function ArtistCard({ artist }) {
   return <View style={s.card}>
-    <View style={s.artistTop}><View style={s.avatar}><Text style={s.avatarText}>{artist.name.slice(0,1)}</Text></View><View style={{flex:1}}><Text style={s.artistName}>{artist.name}</Text><Text style={s.muted}>{artist.area}, Johannesburg</Text></View><View style={s.rankBadge}><Text style={s.rankText}>{String(artist.rank).padStart(2, '0')}</Text></View></View>
+    <View style={s.artistTop}><View style={s.avatar}><Text style={s.avatarText}>{artist.name.slice(0,1)}</Text></View><View style={{flex:1}}><Text style={s.artistName}>{artist.name}</Text><Text style={s.muted}>Johannesburg scene</Text></View><View style={s.rankBadge}><Text style={s.rankText}>{String(artist.rank).padStart(2, '0')}</Text></View></View>
     <Text style={s.bio}>{artist.bio}</Text>
     <View style={s.tags}>{artist.genres.map(g => <Text key={g} style={s.tag}>{g}</Text>)}</View>
-    <Pressable onPress={() => Linking.openURL(artist.soundcloud)} style={s.linkBtn}><Text style={s.linkText}>SOUNDCLOUD ↗</Text></Pressable>
+    <Pressable onPress={() => Linking.openURL(`https://soundcloud.com/search?q=${encodeURIComponent(artist.name)}`)} style={s.linkBtn}><Text style={s.linkText}>FIND MIXES ↗</Text></Pressable>
   </View>;
 }
 
@@ -43,8 +43,8 @@ export default function App() {
       <View style={s.hero}><Text style={s.heroEyebrow}>INDEPENDENT SOUND. LOCAL CULTURE.</Text><Text style={s.heroTitle}>Find your{ '\n'}<Text style={{color:COLORS.green}}>frequency.</Text></Text><Text style={s.heroBody}>Discover Johannesburg's underground DJs and producers.</Text></View>
       <TextInput value={query} onChangeText={setQuery} placeholder="Search artists, areas or sounds..." placeholderTextColor={COLORS.muted} style={s.search}/>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:8, paddingBottom:14}}>{genres.map(g=><Pressable key={g} onPress={()=>setGenre(g)} style={[s.filter,genre===g&&s.filterActive]}><Text style={[s.filterText,genre===g&&s.filterTextActive]}>{g}</Text></Pressable>)}</ScrollView>
-      <View style={s.sectionRow}><Text style={s.sectionTitle}>TOP 10 UNDERGROUND DJS</Text><Text style={s.count}>{filtered.length} DJS</Text></View>
-      <Text style={s.demoNote}>DEMO PROFILES · ORDER IS FOR DISPLAY, NOT A REAL-WORLD RANKING</Text>
+      <View style={s.sectionRow}><Text style={s.sectionTitle}>TOP 10 JOZI DJS</Text><Text style={s.count}>{filtered.length} DJS</Text></View>
+      <Text style={s.demoNote}>CURATED SELECTION · NOT AN OFFICIAL RANKING</Text>
       {filtered.map(a=><ArtistCard key={a.name} artist={a}/>)}
       <Text style={s.footer}>A PLATFORM FOR THE SOUND OF JOZI.</Text>
     </ScrollView>}
